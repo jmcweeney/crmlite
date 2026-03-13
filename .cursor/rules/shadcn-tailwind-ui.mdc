@@ -1,0 +1,47 @@
+---
+description: Use shadcn/ui + Tailwind CSS for all UI; semantic tokens, spacing scale, and component patterns
+alwaysApply: true
+---
+
+# shadcn/ui + Tailwind CSS UI Standards
+
+Use these rules for every UI component and page so prompts and user stories produce consistent, pixel-aligned results.
+
+## Stack
+
+- **Components**: shadcn/ui only. Add via `npx shadcn@latest add <component>`. Do not introduce other UI libraries.
+- **Styling**: Tailwind CSS. Prefer semantic tokens over raw colors (e.g. `bg-background`, `text-muted-foreground`, `border-border`).
+- **Theming**: CSS variables (e.g. `hsl(var(--background))`). Keep theme in `globals.css` and optionally `tailwind.config`; support light/dark if the project uses it.
+
+## Design tokens (use these, don’t bypass)
+
+- **Surfaces**: `background`, `card`, `popover`, `muted`, `sidebar`
+- **Text**: `foreground`, `muted-foreground`, `card-foreground`
+- **Actions**: `primary`, `primary-foreground`, `secondary`, `destructive`, `accent`
+- **Borders / inputs**: `border`, `input`, `ring`
+- **Spacing**: Tailwind scale only (`p-4`, `gap-3`, `space-y-2`, etc.). No arbitrary `p-[13px]` unless matching a precise spec.
+- **Radius**: `rounded-lg`, `rounded-md`, etc., or `rounded-[var(--radius)]` if the project defines `--radius`.
+
+## Component usage
+
+- Use shadcn primitives for: Button, Input, Label, Card, Dialog, Sheet, Select, Table, Tabs, Form (react-hook-form + zod when forms are involved).
+- Compose layouts with flex/grid: `flex`, `flex-col`, `gap-*`, `grid`, `grid-cols-*`.
+- Keep one component per file; use `cn()` for conditional classes (e.g. `cn("base classes", className)`).
+
+## Layout and responsiveness
+
+- Mobile-first. Use `sm:`, `md:`, `lg:` for breakpoints.
+- Containers: prefer `max-w-*` (e.g. `max-w-6xl`) and `mx-auto` for content width.
+- Avoid fixed heights for content; use `min-h-*` only when needed (e.g. full-height layouts).
+
+## Accessibility and polish
+
+- Use semantic HTML and shadcn’s built-in a11y (focus, aria, labels).
+- Interactive elements: clear focus rings (`ring-offset-background`, `focus-visible:ring-2`).
+- Touch targets: at least 44×44 where possible (e.g. `min-h-10`, `min-w-10`).
+
+## What not to do
+
+- No inline styles for layout/color; use Tailwind classes or CSS variables.
+- No new random hex/hsl values; use semantic tokens or extend the theme in one place.
+- No one-off custom components that duplicate shadcn (e.g. custom Button); extend or wrap shadcn instead.
